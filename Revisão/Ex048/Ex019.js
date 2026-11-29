@@ -65,7 +65,7 @@ function validarCPF(cpf) {
 
 async function buscarPassageiros(cpf) { 
     if (!validarCPF(cpf)) {
-        return console.log('CPF invalido!')
+        throw new Error('CPF invalido!')
     }
 
     return new Promise((resolve, reject) => {
