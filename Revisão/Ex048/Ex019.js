@@ -68,15 +68,20 @@ async function buscarPassageiros(cpf) {
         return console.log('CPF invalido!')
     }
 
-    passageiros.forEach((pass) => {
-        try {
-            if (pass.cpf === cpf)
-                
-        } catch (error) {
-            
-        }
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            const achaCPF = pratos.find(
+                buscarCPF => buscarCPF.cpf === cpf
+            )
+
+            if (!achaCPF) {
+                reject('Cadastro não encontrado!')
+            } else {
+                resolve('teste')
+            }
+        }, 2000)
     })
 }
 
 
-
+buscarPassageiros('345.678.901-32')
