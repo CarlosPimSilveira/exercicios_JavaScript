@@ -82,5 +82,23 @@ async function buscarPassageiros(cpf) {
     })
 }
 
+function verificaVoo(codigoVoo) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            const AcharVoo = voos.find(
+                achVoo => achVoo.codigo === codigoVoo)
+
+            if (!AcharVoo || AcharVoo.status === 'Cancelado') {
+                reject(new Error('Voo não encontrado ou cancelado!'))
+            } else {
+                resolve(AcharVoo)
+            }
+        }, 2000)
+    })
+}
+
 
 buscarPassageiros('345.678.901-32')
+verificaVoo('LA5678')
+
+
