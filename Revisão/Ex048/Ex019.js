@@ -70,9 +70,8 @@ async function buscarPassageiros(cpf) {
 
     return new Promise((resolve, reject) => {
         setTimeout(() => {
-            const achaCPF = pratos.find(
-                buscarCPF => buscarCPF.cpf === cpf
-            )
+            const achaCPF = passageiros.find(
+                buscarCPF => buscarCPF.cpf === cpf)
 
             if (!achaCPF) {
                 reject('Cadastro não encontrado!')
