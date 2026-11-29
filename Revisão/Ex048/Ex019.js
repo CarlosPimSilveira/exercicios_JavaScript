@@ -74,9 +74,9 @@ async function buscarPassageiros(cpf) {
                 buscarCPF => buscarCPF.cpf === cpf)
 
             if (!achaCPF) {
-                reject('Cadastro não encontrado!')
+                reject(new Error('Cadastro não encontrado!'))
             } else {
-                resolve('teste')
+                resolve(achaCPF)
             }
         }, 2000)
     })
