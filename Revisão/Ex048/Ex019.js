@@ -101,10 +101,14 @@ async function realizarCheckin(cpf) {
     try {
         const bscPass = await buscarPassageiros(cpf)
         const velVoo = await verificaVoo(bscPass.voo)
-        
+        const desBagagem = await despacharBagagem(bscPass.bagagemKg)
     } catch (error) {
         console.log(error)
     }
+}
+
+async function despacharBagagem(pesoKG) {
+    
 }
 
 realizarCheckin('123.456.789-10')
