@@ -101,10 +101,11 @@ async function realizarCheckin(cpf) {
     try {
         const bscPass = await buscarPassageiros(cpf)
         const velVoo = await verificaVoo(bscPass.voo)
+        
     } catch (error) {
         console.log(error)
     }
 }
 
-realizarCheckin('345.678.901-32')
+realizarCheckin('123.456.789-10')
 
