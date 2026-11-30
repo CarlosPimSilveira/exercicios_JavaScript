@@ -97,11 +97,14 @@ function verificaVoo(codigoVoo) {
     })
 }
 
-function realizarCheckin(cpf) {
-    
+async function realizarCheckin(cpf) {
+    try {
+        const bscPass = await buscarPassageiros(cpf)
+        const velVoo = await verificaVoo(bscPass.voo)
+    } catch (error) {
+        console.log(error)
+    }
 }
 
-buscarPassageiros('345.678.901-32')
-verificaVoo('LA5678')
 realizarCheckin('345.678.901-32')
 
