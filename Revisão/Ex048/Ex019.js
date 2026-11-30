@@ -97,8 +97,11 @@ function verificaVoo(codigoVoo) {
     })
 }
 
+function realizarCheckin(cpf) {
+    
+}
 
 buscarPassageiros('345.678.901-32')
 verificaVoo('LA5678')
-
+realizarCheckin('345.678.901-32')
 
