@@ -4,7 +4,7 @@ const passageiros = [
         cpf: '123.456.789-10',
         nome: 'João Silva',
         voo: 'LA1234',
-        bagagemKg: 18
+        bagagemKg: 35
     },
     {
         cpf: '234.567.890-21',
@@ -102,6 +102,7 @@ async function realizarCheckin(cpf) {
         const bscPass = await buscarPassageiros(cpf)
         const velVoo = await verificaVoo(bscPass.voo)
         const desBagagem = await despacharBagagem(bscPass.bagagemKg)
+        console.log(desBagagem)
     } catch (error) {
         console.log(error)
     }
@@ -111,7 +112,7 @@ async function despacharBagagem(pesoKG) {
         return new Promise((resolve, reject) => {
 
         setTimeout(() => {
-            if (typeof pesoKG !== "number" || Number.isNaN(pesoKG) || pesoKG <= 0) {
+            if (typeof pesoKG !== "number" || Number.isNaN(pesoKG) || pesoKG < 0) {
                 reject(new Error('Peso inválido.'));
                 return;
             }
@@ -119,14 +120,17 @@ async function despacharBagagem(pesoKG) {
                     reject(new Error('bagagem excedeu o limite de 23 kg'))
                     return
             }
-            resolve({
-                console.log(`Bagagem de ${pesoKG} foi despachada`)
-            });
+            if (pesoKG === 0) {
+                resolve((`Sem bagagem para despachar`));
+            } else {
+                resolve((`Bagagem de ${pesoKG}kg foi despachada`));
+            }
 
         }, 1000);
 
     });
 }
 
-realizarCheckin('123.456.789-10')
-
+realizarCheckin('123.456.789-10');
+realizarCheckin('234.567.890-21');
+realizarCheckin('345.678.901-32');
