@@ -108,7 +108,20 @@ async function realizarCheckin(cpf) {
 }
 
 async function despacharBagagem(pesoKG) {
-    
+        return new Promise((resolve, reject) => {
+
+        setTimeout(() => {
+            if (typeof peso !== "number" || Number.isNaN(peso) || peso <= 0) {
+                reject(new Error("Peso inválido."));
+                return;
+            }
+            resolve({
+                mensagem: `${pedido.prato} ficou pronto e foi entregue!`
+            });
+
+        }, 1000);
+
+    });
 }
 
 realizarCheckin('123.456.789-10')
