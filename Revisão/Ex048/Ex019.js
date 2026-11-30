@@ -111,12 +111,16 @@ async function despacharBagagem(pesoKG) {
         return new Promise((resolve, reject) => {
 
         setTimeout(() => {
-            if (typeof peso !== "number" || Number.isNaN(peso) || peso <= 0) {
-                reject(new Error("Peso inválido."));
+            if (typeof pesoKG !== "number" || Number.isNaN(pesoKG) || pesoKG <= 0) {
+                reject(new Error('Peso inválido.'));
                 return;
             }
+            if (pesoKG > 23) {
+                    reject(new Error('bagagem excedeu o limite de 23 kg'))
+                    return
+            }
             resolve({
-                mensagem: `${pedido.prato} ficou pronto e foi entregue!`
+                console.log(`Bagagem de ${pesoKG} foi despachada`)
             });
 
         }, 1000);
