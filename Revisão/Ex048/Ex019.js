@@ -10,7 +10,7 @@ const passageiros = [
         cpf: '234.567.890-21',
         nome: 'Maria Oliveira',
         voo: 'LA1234',
-        bagagemKg: 25
+        bagagemKg: 15
     },
     {
         cpf: '345.678.901-32',
@@ -102,9 +102,11 @@ async function realizarCheckin(cpf) {
         const bscPass = await buscarPassageiros(cpf)
         const velVoo = await verificaVoo(bscPass.voo)
         const desBagagem = await despacharBagagem(bscPass.bagagemKg)
-        console.log(desBagagem)
+
+        console.log(`Check-in aprovado para ${bscPass.nome} - Destino: ${velVoo.destino} - ${desBagagem}`)
+
     } catch (error) {
-        console.log(error)
+        console.log(`Check-in falhou para ${cpf}: ${error.message}`)
     }
 }
 
