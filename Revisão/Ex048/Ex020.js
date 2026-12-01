@@ -15,7 +15,11 @@ function validarCEP(cep) {
 }
 
 async function buscarEndereco(cep) {
-    
+    if (!validarCEP(cep)) {
+        throw new Error('CEP invalido! deve conter 8 dígitos!')
+    }
 }
+
+buscarEndereco('13458-559')
 
 
