@@ -11,18 +11,18 @@ function validarCEP(cep) {
         return false;
     }
 
-    return true;
+    return cepLimpo;
 }
 //https://viacep.com.br/ws/  /json/
 async function buscarEndereco(cep) {
-    if (!validarCEP(cep)) {
-        throw new Error('CEP invalido! deve conter 8 dígitos!')
-    }
-
     try {
-        
+        const valCep = validarCEP(cep)
+        if (!valCep) {
+            throw new Error('CEP invalido! deve conter 8 dígitos!')
+        }
+        const achaCEP = await fetch("https://viacep.com.br/ws/valCep/json/")
     } catch (error) {
-        console.log(`O CEP:${cep} não foi encontrado! `)
+        console.log(`${error.message}`)
     }
 }
 
