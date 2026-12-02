@@ -31,6 +31,6 @@ async function buscarEndereco(cep) {
     }
 }
 
-buscarEndereco('13458-559')
+buscarEndereco('01001-000')
 
 
