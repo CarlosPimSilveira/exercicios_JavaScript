@@ -31,6 +31,16 @@ async function buscarPerfilGitHub(nome) {
         Seguidores: ${dados.followers}
         Repositórios públicos: ${dados.public_repos}
         `);
+
+        const achaRep = await fetch(`https://api.github.com/users/${nome}/repos`)
+        if(!achaRep.ok) {
+            throw new Error('Erro ao consultar API')
+        }
+
+        const dadosRep = await achaRep.json()
+        if(dadosRep.erro) {
+            throw new erro('Usuario não encontrado!')
+        }
     } catch (error) {
         console.log(`${error.message}`)
     }
