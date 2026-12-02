@@ -3,21 +3,27 @@
 // https://api.github.com/users/{nomeDeUsuario}/repos
 
 function valNomeUsuario(nome) {
-    return typeof txt === 'string' && txt.trim() !== ""
+    return typeof nome !== 'string' && nome.trim() !== ""
 }
 
-async function buscarPerfilGitHub(nome){
+async function buscarPerfilGitHub(nome) {
     try {
+        const valUser = valNomeUsuario(nome)
+        if (valUser) {
+            throw new Error('Nome usuario invalido!')
+        }
 
-    const achaUser = await fetch(`https://api.github.com/users/${nome}`)
-    console.log(achaUser)
-
+        const achaUser = await fetch(`https://api.github.com/users/${nome}`)
+        if(achaUser.erro) {
+            throw new Error('CEP não encontrado!')
+        }
+        console.log(achaUser)
     } catch (error) {
         console.log(`${error.message}`)
     }
 }
 
-buscarPerfilGitHub('')
+buscarPerfilGitHub('CarlosPimSilveira')
 
 
 
