@@ -3,13 +3,13 @@
 // https://api.github.com/users/{nomeDeUsuario}/repos
 
 function valNomeUsuario(nome) {
-    return typeof txt === 'string' && txt.trim() !== ""
+    return typeof nome === 'string' && nome.trim() !== ""
 }
 
 async function buscarPerfilGitHub(nome) {
     try {
         const valUser = valNomeUsuario(nome)
-        if (valUser) {
+        if (!valUser) {
             throw new Error('Nome usuario invalido!')
         }
 
@@ -22,7 +22,7 @@ async function buscarPerfilGitHub(nome) {
         if(dados.erro) {
             throw new Error('Usuario não encontrado!')
         }
-        console.log(achaUser)
+        console.log(dados)
     } catch (error) {
         console.log(`${error.message}`)
     }
