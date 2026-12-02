@@ -41,6 +41,17 @@ async function buscarPerfilGitHub(nome) {
         if(dadosRep.erro) {
             throw new erro('Usuario não encontrado!')
         }
+        if (dadosRep.length === 0) {
+            console.log('O usuário não possui repositórios públicos!')
+        } else {
+            const primeirosRepos = dadosRep.slice(0, 5)
+            primeirosRepos.forEach((repo) => {
+                console.log(`Repositório: ${repo.name}`)
+                console.log(`Linguagem: ${repo.language || 'Não informada'}`)
+                console.log(`Estrelas: ${repo.stargazers_count}`)
+                console.log('--------------------------')
+            })
+        }
     } catch (error) {
         console.log(`${error.message}`)
     }
