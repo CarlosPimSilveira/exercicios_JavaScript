@@ -21,16 +21,26 @@ async function buscarEndereco(cep) {
             throw new Error('CEP invalido! deve conter 8 dígitos!')
         }
         const achaCEP = await fetch(`https://viacep.com.br/ws/${valCep}/json/`)
-        if (!achaCEP) {
+        if (!achaCEP.ok) {
             throw new Error('Erro ao consultar o CEP na API!')
         }
         const dados = await achaCEP.json()
-        console.log(dados)
+        if(dados.erro) {
+            throw new Error('CEP não encontrado!')
+        }
+        console.log(`CEP: ${dados.cep} 
+logradouro: ${dados.logradouro} 
+bairro: ${dados.bairro}
+localidade: ${dados.localidade} 
+UF: ${dados.uf}`)
     } catch (error) {
         console.log(`${error.message}`)
     }
 }
 
 buscarEndereco('01001-000')
+buscarEndereco('13458-558')
+buscarEndereco('123')
 
 
+//01001-000 13777-777
