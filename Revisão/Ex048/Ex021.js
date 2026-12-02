@@ -3,10 +3,16 @@
 // https://api.github.com/users/{nomeDeUsuario}/repos
 
 function valNomeUsuario(nome) {
-    
+    return typeof txt === 'string' && txt.trim() !== ""
 }
 
-
+async function biscarPerfilGitHub(){
+    try {
+        
+    } catch (error) {
+        console.log(`${error.message}`)
+    }
+}
 
 
 
