@@ -3,7 +3,7 @@
 // https://api.github.com/users/{nomeDeUsuario}/repos
 
 function valNomeUsuario(nome) {
-    return typeof nome !== 'string' && nome.trim() !== ""
+    return typeof txt === 'string' && txt.trim() !== ""
 }
 
 async function buscarPerfilGitHub(nome) {
@@ -14,8 +14,13 @@ async function buscarPerfilGitHub(nome) {
         }
 
         const achaUser = await fetch(`https://api.github.com/users/${nome}`)
-        if(achaUser.erro) {
-            throw new Error('CEP não encontrado!')
+        if(!achaUser.ok) {
+            throw new Error('Erro ao consultar o usuario na API')
+        }
+
+        const dados = await achaUser.json()
+        if(dados.erro) {
+            throw new Error('Usuario não encontrado!')
         }
         console.log(achaUser)
     } catch (error) {
