@@ -22,7 +22,15 @@ async function buscarPerfilGitHub(nome) {
         if(dados.erro) {
             throw new Error('Usuario não encontrado!')
         }
-        console.log(dados)
+        const nomeExibicao = dados.name || dados.login;
+        const bio = dados.bio || 'Sem biografia';
+
+        console.log(`
+        Nome: ${nomeExibicao}
+        Biografia: ${bio}
+        Seguidores: ${dados.followers}
+        Repositórios públicos: ${dados.public_repos}
+        `);
     } catch (error) {
         console.log(`${error.message}`)
     }
