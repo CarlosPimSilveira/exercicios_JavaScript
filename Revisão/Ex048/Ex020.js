@@ -13,10 +13,16 @@ function validarCEP(cep) {
 
     return true;
 }
-
+//https://viacep.com.br/ws/  /json/
 async function buscarEndereco(cep) {
     if (!validarCEP(cep)) {
         throw new Error('CEP invalido! deve conter 8 dígitos!')
+    }
+
+    try {
+        
+    } catch (error) {
+        console.log(`O CEP:${cep} não foi encontrado! `)
     }
 }
 
