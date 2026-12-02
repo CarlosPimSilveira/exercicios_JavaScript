@@ -19,9 +19,6 @@ async function buscarPerfilGitHub(nome) {
         }
 
         const dados = await achaUser.json()
-        if(dados.ok) {
-            throw new Error('Usuario não encontrado!')
-        }
         const nomeExibicao = dados.name || dados.login;
         const bio = dados.bio || 'Sem biografia';
 
@@ -38,9 +35,6 @@ async function buscarPerfilGitHub(nome) {
         }
 
         const dadosRep = await achaRep.json()
-        if(dadosRep.erro) {
-            throw new Error('Usuario não encontrado!')
-        }
         if (dadosRep.length === 0) {
             console.log('O usuário não possui repositórios públicos!')
         } else {
