@@ -19,13 +19,18 @@ async function achaPokemon(poke) {
 
         const dados = await achaPoke.json()
         console.log(`
-        Nome: ${achaPoke}`);
+        ID: ${dados.id}
+        Nome: ${dados.name}
+        Tipo: ${dados.types}
+        Altura: ${dados.height}
+        Peso: ${dados.weight}
+        Habilidades: ${dados.abilities}`);
     } catch (error) {
         console.log(`${error.message}`)
     }
 }
 
-achaPokemon('Delibird')
+achaPokemon('delibird')
 
 
 
