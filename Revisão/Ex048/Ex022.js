@@ -7,11 +7,25 @@ function validarTexto(txt) {
 
 async function achaPokemon(poke) {
     try {
-        
+        const valPoke = valNomeUsuario(poke)
+        if (!valPoke) {
+            throw new Error('Dado invalido!')
+        }
+
+        const achaPoke = await fetch(`https://pokeapi.co/api/v2/pokemon/${poke}`)
+        if(!achaPoke.ok) {
+            throw new Error('Erro ao consultar o usuario na API')
+        }
+
+        const dados = await achaPoke.json()
+        console.log(`
+        Nome: ${achaPoke}`);
     } catch (error) {
         
     }
 }
+
+achaPokemon('Delibird')
 
 
 
