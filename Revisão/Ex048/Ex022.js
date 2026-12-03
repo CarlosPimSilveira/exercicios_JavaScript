@@ -7,7 +7,7 @@ function validarTexto(txt) {
 
 async function achaPokemon(poke) {
     try {
-        const valPoke = valNomeUsuario(poke)
+        const valPoke = validarTexto(poke)
         if (!valPoke) {
             throw new Error('Dado invalido!')
         }
@@ -21,7 +21,7 @@ async function achaPokemon(poke) {
         console.log(`
         Nome: ${achaPoke}`);
     } catch (error) {
-        
+        console.log(`${error.message}`)
     }
 }
 
