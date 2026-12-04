@@ -17,17 +17,7 @@ async function achaPokemon(poke) {
             throw new Error('Erro ao consultar o usuario na API')
         }
 
-        const dados = await achaPoke.json()
-        console.log(`
-        ID: ${dados.id}
-        Nome: ${dados.name}
-        Tipo: ${dados.types}
-        Altura: ${dados.height}
-        Peso: ${dados.weight}
-        Habilidades: ${dados.abilities}`);
-    } catch (error) {
-        console.log(`${error.message}`)
-    }
+
 }
 
 achaPokemon('delibird')
