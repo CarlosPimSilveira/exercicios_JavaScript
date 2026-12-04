@@ -26,6 +26,7 @@ async function achaPokemon(poke) {
         Peso: ${dados.weight}
         Habilidades: ${dados.abilities}`);
     } catch (error) {
+        console.log(`${error.message}`)
     }
 }
 
