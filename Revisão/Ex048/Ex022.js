@@ -18,6 +18,8 @@ async function achaPokemon(poke) {
         }
 
         const dados = await achaPoke.json()
+        let tipoPoke = dados.types.map((tip) => `Tipo: ${tip.types}`).join(', ')
+        console.log(tipoPoke)
         console.log(`
         ID: ${dados.id}
         Nome: ${dados.name}
