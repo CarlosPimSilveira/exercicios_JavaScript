@@ -22,13 +22,12 @@ async function achaPokemon(poke) {
         let tipoPoke = dados.types.map((tip) => tip.type.name).join(', ')
         let habilidades = dados.abilities.map((hab) => hab.ability.name).join(', ')
 
-        console.log(`
-        ID: ${dados.id}
-        Nome: ${dados.name}
-        Tipo: ${tipoPoke}
-        Altura: ${dados.height}
-        Peso: ${dados.weight}
-        Habilidades: ${habilidades}`);
+        console.log(`ID: ${dados.id}
+Nome: ${dados.name}
+Tipo: ${tipoPoke}
+Altura: ${dados.height}
+Peso: ${dados.weight}
+Habilidades: ${habilidades}`);
     } catch (error) {
         console.log(`${error.message}`)
     }
