@@ -14,7 +14,7 @@ async function achaPokemon(poke) {
 
         const achaPoke = await fetch(`https://pokeapi.co/api/v2/pokemon/${poke.toLowerCase()}`)
         if(!achaPoke.ok) {
-            throw new Error('Erro ao consultar o usuario na API')
+            throw new Error('Pokémon não encontrado!')
         }
 
         const dados = await achaPoke.json()
@@ -25,8 +25,8 @@ async function achaPokemon(poke) {
         console.log(`ID: ${dados.id}
 Nome: ${dados.name}
 Tipo: ${tipoPoke}
-Altura: ${dados.height}
-Peso: ${dados.weight}
+Altura: ${dados.height / 10} metros
+Peso: ${dados.weight / 10} kg
 Habilidades: ${habilidades}`);
     } catch (error) {
         console.log(`${error.message}`)
