@@ -17,13 +17,12 @@ async function achaPokemon(poke) {
             throw new Error('Pokémon não encontrado!')
         }
 
+        const dados = await achaPoke.json()
+        
+        let tipoPoke = dados.types.map((tip) => tip.type.name).join(', ')
+        let habilidades = dados.abilities.map((hab) => hab.ability.name).join(', ')
 
-        console.log(`ID: ${dados.id}
-Nome: ${dados.name}
-Tipo: ${tipoPoke}
-Altura: ${dados.height / 10} metros
-Peso: ${dados.weight / 10} kg
-Habilidades: ${habilidades}`);
+
     } catch (error) {
         console.log(`${error.message}`)
     }
