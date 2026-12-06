@@ -29,7 +29,7 @@ Altura: ${dados.height / 10} metros
 Peso: ${dados.weight / 10} kg
 Habilidades: ${habilidades}`);
     } catch (error) {
-        console.log(`${error.message}`)
+
     }
 }
 
