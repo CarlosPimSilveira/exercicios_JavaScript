@@ -12,10 +12,7 @@ async function achaPokemon(poke) {
             throw new Error('Dado invalido!')
         }
 
-        const achaPoke = await fetch(`https://pokeapi.co/api/v2/pokemon/${poke.toLowerCase()}`)
-        if(!achaPoke.ok) {
-            throw new Error('Pokémon não encontrado!')
-        }
+
 
         const dados = await achaPoke.json()
         
